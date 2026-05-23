@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luka Kintsurashvili — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #111110; --bg2: #1a1a18; --bg3: #222220;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8; --muted: #888880;
+    --accent: #c8f060; --accent2: #60d0c8;
+    --py: #c8f060; --xl: #60b8ff; --both: #ffb860; --sql: #ff9060;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; border-bottom: 1px solid var(--border); background: rgba(17,17,16,0.88); backdrop-filter: blur(12px); }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(200,240,96,0.06) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.1s forwards; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 12vw, 10rem); line-height: 0.92; letter-spacing: 0.02em; color: var(--text); opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { margin-top: 2rem; font-size: 1rem; color: var(--muted); max-width: 520px; font-style: italic; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-pills { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; opacity: 0; animation: fadeUp 0.8s 0.55s forwards; }
+  .pill { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; padding: 0.4rem 1rem; border-radius: 999px; border: 1px solid var(--border2); color: var(--muted); text-transform: uppercase; }
+  .pill.py { border-color: rgba(200,240,96,0.3); color: var(--py); }
+  .pill.xl { border-color: rgba(96,184,255,0.3); color: var(--xl); }
+  .pill.sql { border-color: rgba(255,144,96,0.3); color: var(--sql); }
+  .scroll-hint { margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+  .scroll-hint span { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .scroll-arrow { width: 36px; height: 36px; border: 1px solid var(--border2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); animation: bounce 2s 1.5s infinite; }
+  .scroll-arrow svg { width: 14px; height: 14px; }
+
+  /* SECTION */
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; color: var(--text); margin-bottom: 3rem; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .skill-block { background: var(--bg2); padding: 2rem; transition: background 0.2s; }
+  .skill-block:hover { background: var(--bg3); }
+  .skill-block-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-block-label.py { color: var(--py); }
+  .skill-block-label.xl { color: var(--xl); }
+  .skill-block-label.domain { color: var(--both); }
+  .skill-block h3 { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .skill-tag { font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--muted); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.2s; position: relative; }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; opacity: 0; transition: opacity 0.3s; }
+  .project-card.py::before { background: var(--py); }
+  .project-card.xl::before { background: var(--xl); }
+  .project-card.both::before { background: var(--both); }
+  .project-card.sql::before { background: var(--sql); }
+  .project-card:hover::before { opacity: 1; }
+
+  /* project preview image */
+  .project-img { width: 100%; height: 180px; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--border); background: var(--bg3); }
+  .project-img-placeholder { width: 100%; height: 180px; background: var(--bg3); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+  .project-img-placeholder svg { width: 40px; height: 40px; opacity: 0.2; }
+
+  .project-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+  .project-badge { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+  .project-badge.py { background: rgba(200,240,96,0.1); color: var(--py); border: 1px solid rgba(200,240,96,0.2); }
+  .project-badge.xl { background: rgba(96,184,255,0.1); color: var(--xl); border: 1px solid rgba(96,184,255,0.2); }
+  .project-badge.both { background: rgba(255,184,96,0.1); color: var(--both); border: 1px solid rgba(255,184,96,0.2); }
+  .project-badge.sql { background: rgba(255,144,96,0.1); color: var(--sql); border: 1px solid rgba(255,144,96,0.2); }
+  .project-title { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.35; }
+  .project-goal { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .project-result { font-size: 0.78rem; font-family: 'DM Mono', monospace; border-left: 2px solid; padding-left: 0.75rem; line-height: 1.5; }
+  .project-result.py { color: var(--py); border-color: var(--py); }
+  .project-result.xl { color: var(--xl); border-color: var(--xl); }
+  .project-result.both { color: var(--both); border-color: var(--both); }
+  .project-result.sql { color: var(--sql); border-color: var(--sql); }
+
+  /* EXPAND PANEL */
+  .project-expand { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; border-top: 0px solid var(--border); }
+  .project-expand.open { max-height: 400px; border-top-width: 1px; }
+  .project-expand-inner { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .expand-section-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .expand-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .expand-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn-github { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid var(--border2); color: var(--text); text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+  .btn-github:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.25); }
+  .btn-github svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .chevron { display: inline-block; transition: transform 0.3s; margin-left: auto; color: var(--muted); font-size: 1rem; line-height: 1; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* SKILL CHIPS ON CARDS */
+  .card-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
+  .chip { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 4px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--muted); }
+
+  /* WHAT I CAN DO */
+  .cando-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .cando-item { background: var(--bg2); padding: 1.5rem; transition: background 0.2s; }
+  .cando-item:hover { background: var(--bg3); }
+  .cando-icon { font-size: 1.2rem; margin-bottom: 0.75rem; }
+  .cando-title { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+  .cando-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+  /* EXPAND SKILLS LIST */
+  .expand-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+  .expand-chip { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--muted); }
+
+  /* COMING SOON */
+  .coming-soon { margin-top: 2rem; padding: 1.5rem 2rem; border: 1px dashed var(--border2); border-radius: 12px; display: flex; align-items: center; gap: 1rem; }
+  .coming-soon-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: pulse 2s infinite; flex-shrink: 0; }
+  .coming-soon p { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-section { border-top: 1px solid var(--border); padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .contact-big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 7rem); line-height: 0.9; color: var(--text); }
+  .contact-big span { color: var(--accent); }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .btn-resume { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.75rem 1.5rem; border-radius: 999px; background: var(--accent); color: #111; transition: opacity 0.2s; font-weight: 500; }
+  .contact-link { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--muted); font-size: 0.85rem; transition: color 0.2s; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+  .contact-link:hover { color: var(--text); }
+  .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .quote { font-style: italic; font-size: 0.75rem; color: var(--muted); max-width: 400px; text-align: right; }
+  .divider { border: none; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .contact-section { padding: 4rem 1.5rem; flex-direction: column; }
+    footer { padding: 2rem 1.5rem; }
+    .quote { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">LK / Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Data Analyst · Economics Student at ISET</p>
+  <h1>Luka<br><span>Kintsu</span>rashvili</h1>
+  <p class="hero-sub">Bridging economic theory and data-driven reality — transforming fragmented datasets into actionable business intelligence.</p>
+  <div class="hero-pills">
+    <span class="pill py">Python</span>
+    <span class="pill py">Pandas</span>
+    <span class="pill py">Matplotlib</span>
+    <span class="pill py">Seaborn</span>
+    <span class="pill sql">SQL</span>
+    <span class="pill sql">MySQL</span>
+    <span class="pill xl">Excel</span>
+    <span class="pill xl">Power Query</span>
+    <span class="pill xl">Pivot Tables</span>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Technical Toolkit</p>
+  <h2 class="section-title reveal">What I Work With</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-block">
+      <p class="skill-block-label py">Python</p>
+      <h3>Data Engineering & Visualization</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span><span class="skill-tag">RFM Modeling</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-label" style="color:var(--sql)">SQL</p>
+      <h3>Data Cleaning & Analysis</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">MySQL</span><span class="skill-tag">SELECT</span><span class="skill-tag">JOINs</span><span class="skill-tag">GROUP BY</span><span class="skill-tag">Aggregations</span><span class="skill-tag">Subqueries</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-label xl">Excel</p>
+      <h3>Business Intelligence</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Power Query (ETL)</span><span class="skill-tag">Pivot Tables</span><span class="skill-tag">Advanced Formulas</span><span class="skill-tag">Dashboards</span><span class="skill-tag">Dynamic Named Ranges</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-label domain">Domain</p>
+      <h3>Focus Areas</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Financial Risk</span><span class="skill-tag">Retail Analytics</span><span class="skill-tag">Macroeconomic Trends</span><span class="skill-tag">Customer Segmentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHAT I CAN DO -->
+<section id="capabilities">
+  <p class="section-label reveal">Capabilities</p>
+  <h2 class="section-title reveal">What I Can Do</h2>
+  <div class="cando-grid reveal">
+    <div class="cando-item">
+      <div class="cando-icon">🏆</div>
+      <p class="cando-title">WorldQuant Championship — Gold</p>
+      <p class="cando-desc">Reached 10,000+ points in the WorldQuant quantitative finance competition.</p>
+    </div>
+    <div class="cando-item">
+      <div class="cando-icon">🧹</div>
+      <p class="cando-title">Clean messy real-world data</p>
+      <p class="cando-desc">Handle nulls, fix data types, normalize inconsistent records — applied on datasets up to 500k+ rows.</p>
+    </div>
+    <div class="cando-item">
+      <div class="cando-icon">⚙️</div>
+      <p class="cando-title">Build ETL pipelines</p>
+      <p class="cando-desc">Extract, transform, and load data from multiple fragmented sources into a single clean model using Power Query and Pandas.</p>
+    </div>
+    <div class="cando-item">
+      <div class="cando-icon">🔧</div>
+      <p class="cando-title">Engineer new features</p>
+      <p class="cando-desc">Create calculated metrics from raw data — DTI ratios, RFM scores, household income aggregations, risk categories.</p>
+    </div>
+    <div class="cando-item">
+      <div class="cando-icon">📊</div>
+      <p class="cando-title">Build executive dashboards</p>
+      <p class="cando-desc">Turn processed data into interactive dashboards with slicers, live KPIs, and charts non-technical stakeholders can actually use.</p>
+    </div>
+    <div class="cando-item">
+      <div class="cando-icon">📈</div>
+      <p class="cando-title">Visualize trends & patterns</p>
+      <p class="cando-desc">Use Matplotlib and Seaborn to create charts that make patterns obvious — dual-axis comparisons, bar plots, profit trend lines.</p>
+    </div>
+    <div class="cando-item">
+      <div class="cando-icon">💡</div>
+      <p class="cando-title">Turn numbers into decisions</p>
+      <p class="cando-desc">Don't just report data — identify the $1M at-risk revenue, the 40% DTI threshold, the seasonal deficit. Give a clear action.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Featured Work</p>
+  <h2 class="section-title reveal">Projects</h2>
+  <div class="projects-grid">
+
+    <!-- Revenue Growth Engine -->
+    <div class="project-card both reveal" onclick="toggleCard(this)">
+      <img class="project-img" src="https://raw.githubusercontent.com/Luka-Kintsurashvili/RetailAnalysis/main/excel.png" alt="Revenue Growth Engine dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="project-img-placeholder" style="display:none;"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Revenue Growth Engine: Customer Segmentation & ROI Analysis</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge both">Python + Excel</span>
+        <div class="card-chips"><span class="chip">Data Cleaning</span><span class="chip">Feature Engineering</span><span class="chip">RFM Modeling</span><span class="chip">Dashboard</span></div>
+        <p class="project-goal">Analyzed 500,000+ retail transactions using RFM modeling to identify at-risk revenue and optimize marketing budget allocation.</p>
+        <p class="project-result both">Isolated over $1.03M in at-risk revenue with a targeted re-engagement action plan.</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Python (Pandas) handled data engineering and cleaning on 500k+ rows. RFM segmentation logic categorized customers into Champions, At-Risk, Loyal, and Newbie buckets. An automated Excel dashboard was built on top to visualize behavioral segments for non-technical stakeholders.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/RetailAnalysis" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Superstore -->
+    <div class="project-card py reveal" onclick="toggleCard(this)">
+      <img class="project-img" src="https://raw.githubusercontent.com/Luka-Kintsurashvili/Superstore-Sales-Analysis/main/bar.png" alt="Superstore sales chart" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="project-img-placeholder" style="display:none;"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Superstore Sales & Profit Analysis</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge py">Python</span>
+        <div class="card-chips"><span class="chip">Data Grouping</span><span class="chip">Trend Analysis</span><span class="chip">Seaborn Viz</span><span class="chip">Profit Modeling</span></div>
+        <p class="project-goal">Identified profit drivers within the Sample Superstore dataset using Pandas multi-dimensional grouping and Seaborn visualizations.</p>
+        <p class="project-result py">Isolated top 10 most profitable products and identified seasonal deficits in specific shipping regions.</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Used Pandas for multi-dimensional grouping across categories, regions, and time periods. Seaborn was used to create categorical bar plots and monthly profit trend lines, pinpointing underperforming categories.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/Superstore-Sales-Analysis/tree/main" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Georgia Economic Squeeze -->
+    <div class="project-card py reveal" onclick="toggleCard(this)">
+      <img class="project-img" src="https://raw.githubusercontent.com/Luka-Kintsurashvili/georgia-economic-analysis/main/my_georgia_analysis.png" alt="Georgian income vs food costs chart" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="project-img-placeholder" style="display:none;"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Georgian Macroeconomics: The "Survival Squeeze" (2012–2024)</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge py">Python</span>
+        <div class="card-chips"><span class="chip">Time Series</span><span class="chip">Dual-Axis Chart</span><span class="chip">Geostat Data</span><span class="chip">Matplotlib</span></div>
+        <p class="project-goal">Analyzed the relationship between nominal wage growth and rising food basket costs in Georgia using 12 years of Geostat data.</p>
+        <p class="project-result py">Visualized the "squeeze" effect where food costs began outpacing wage growth post-2020.</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Processed 12 years of official Geostat data. Used Matplotlib to build a dual-axis visualization comparing earnings against essential food expenses, revealing the post-2020 divergence where cost of living outpaced salary growth.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/georgia-economic-analysis/tree/main" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credit Risk -->
+    <div class="project-card xl reveal" onclick="toggleCard(this)">
+      <img class="project-img" src="https://raw.githubusercontent.com/Luka-Kintsurashvili/Credit-Risk-Loan-Analysis/main/Picture1.png" alt="Credit risk dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="project-img-placeholder" style="display:none;"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Credit Risk & Portfolio Analytics Dashboard</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge xl">Excel</span>
+        <div class="card-chips"><span class="chip">ETL Pipeline</span><span class="chip">Null Handling</span><span class="chip">DTI Feature Eng.</span><span class="chip">Risk Segmentation</span></div>
+        <p class="project-goal">Built an end-to-end credit scoring pipeline on 600+ loan applications, applying conservative risk modeling to identify high-risk segments before approval.</p>
+        <p class="project-result xl">Dashboard segments "High-Risk" vs "Healthy" portfolios instantly — applicants with no credit history face 90%+ rejection.</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Power Query ETL pipeline merged fragmented records, handled missing credit histories using a "Banker's Choice" risk-averse strategy (nulls treated as High Risk). Engineered custom metrics including DTI ratio and household income. Dynamic slicers allow stress-testing by education, property area, and risk segment.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/Credit-Risk-Loan-Analysis/blob/main/README.md" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Electronics Retail -->
+    <div class="project-card xl reveal" onclick="toggleCard(this)">
+      <img class="project-img" src="https://raw.githubusercontent.com/Luka-Kintsurashvili/Electronics-Sales-Analysis-2019/main/SalesByCity.png" alt="Electronics sales by city" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="project-img-placeholder" style="display:none;"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg></div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">185,000+ Row Electronics Retail Performance Model</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge xl">Excel</span>
+        <div class="card-chips"><span class="chip">Power Query ETL</span><span class="chip">CSV Automation</span><span class="chip">Pivot Tables</span><span class="chip">Data Consolidation</span></div>
+        <p class="project-goal">Integrated 12 months of fragmented electronics sales data into a single source of truth for executive reporting.</p>
+        <p class="project-result xl">Reduced manual reporting time by 90% by automating data consolidation and cleaning.</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Used Power Query to automate the "Append" process across a folder of monthly CSVs. Applied Pivot Tables and slicers for real-time filtering by city and product type, eliminating manual copy-paste reporting entirely.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/Electronics-Sales-Analysis-2019/blob/main/README.md" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Investment Portfolio Tracker -->
+    <div class="project-card xl reveal" onclick="toggleCard(this)">
+      <div class="project-img-placeholder" style="flex-direction:column; gap:0.5rem;">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="width:40px;height:40px;opacity:0.2;"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;">Demo on LinkedIn</span>
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Investment Portfolio Tracker — Dynamic Financial Model</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge xl">Excel</span>
+        <div class="card-chips"><span class="chip">Compound Interest</span><span class="chip">Scenario Modeling</span><span class="chip">Dynamic Formulas</span><span class="chip">Live Dashboard</span></div>
+        <p class="project-goal">Fully automated tool projecting personal wealth from any starting age to retirement across three parallel market scenarios — Conservative (5%), Base (7%), Optimistic (10%).</p>
+        <p class="project-result xl">$200/month from age 18 builds $592,000 by retirement — $491,000 of that is pure compound growth.</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Engineered a compound interest calculation engine across 5 linked sheets using dynamic named ranges and cross-sheet formula architecture. All three scenarios run simultaneously — every chart and KPI updates instantly when any single input changes. Zero hardcoded numbers anywhere in the model.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/investment-portfolio-tracker-excel" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+            <a class="btn-github" href="https://www.linkedin.com/posts/luka-kintsurashvili-b016193b3_excel-financialmodeling-dataanalytics-activity-7446198755315548161-S24v" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              Watch Demo on LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- SQL Retail Store Sales -->
+    <div class="project-card sql reveal" onclick="toggleCard(this)">
+      <img class="project-img" src="https://raw.githubusercontent.com/Luka-Kintsurashvili/retail_store_sails/main/Picture5.png" alt="Total spent by category" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="project-img-placeholder" style="display:none; flex-direction:column; gap:0.5rem;">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="width:40px;height:40px;opacity:0.2;"><path d="M4 6h16M4 10h16M4 14h8M4 18h8"/></svg>
+        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#555;">SQL Project</span>
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Retail Store Sales — Data Cleaning & Business Analysis</h3>
+          <span class="chevron">▾</span>
+        </div>
+        <span class="project-badge sql">SQL + Excel</span>
+        <div class="card-chips"><span class="chip">Data Cleaning</span><span class="chip">Null Handling</span><span class="chip">GROUP BY</span><span class="chip">Aggregations</span></div>
+        <p class="project-goal">Cleaned a dirty 12,000+ row retail dataset by recovering missing values through calculated relationships, then answered 5 business questions for a store owner.</p>
+        <p class="project-result sql">Identified top revenue category ($208K), peak month (January), and Online as the stronger sales channel ($791K vs $760K).</p>
+      </div>
+      <div class="project-expand">
+        <div class="project-expand-inner">
+          <div>
+            <p class="expand-section-label">How it was built</p>
+            <p class="expand-text">Used MySQL to engineer missing values — recovering Price, Quantity and Total Spent from each other using UPDATE logic. Queried the clean data across 5 business questions using GROUP BY, aggregations and SUBSTRING for date parsing. Visualized findings in Excel.</p>
+          </div>
+          <div class="expand-actions">
+            <a class="btn-github" href="https://github.com/Luka-Kintsurashvili/retail_store_sails" target="_blank">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="coming-soon reveal">
+    <div class="coming-soon-dot"></div>
+    <p>More SQL projects coming as skills develop — currently expanding into JOINs across multiple tables.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div>
+    <p class="section-label reveal">Get in touch</p>
+    <h2 class="contact-big reveal">Let's<br><span>Connect</span></h2>
+  </div>
+  <div class="contact-links reveal">
+    <a href="https://raw.githubusercontent.com/Luka-Kintsurashvili/LukaKintsurashvili-resume/main/Luka_Kintsurashvili_Resume.pdf" class="btn-resume" target="_blank" download>
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+      Download Resume
+    </a>
+    <a href="https://github.com/Luka-Kintsurashvili" class="contact-link" target="_blank">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      github.com/Luka-Kintsurashvili
+    </a>
+    <a href="https://www.linkedin.com/in/luka-kintsurashvili-b016193b3/" class="contact-link" target="_blank">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:kintsurashvililuka6@gmail.com" class="contact-link">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      kintsurashvililuka6@gmail.com
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Luka Kintsurashvili</p>
+  <p class="quote">"In God we trust; all others must bring data."</p>
+</footer>
+
+<script>
+  function toggleCard(card) {
+    const expand = card.querySelector('.project-expand');
+    const chevron = card.querySelector('.chevron');
+    const isOpen = expand.classList.contains('open');
+    document.querySelectorAll('.project-expand.open').forEach(e => {
+      e.classList.remove('open');
+      e.closest('.project-card').querySelector('.chevron').classList.remove('open');
+    });
+    if (!isOpen) {
+      expand.classList.add('open');
+      chevron.classList.add('open');
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 60);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
